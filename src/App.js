@@ -2,14 +2,14 @@ import { useState, useRef } from 'react';
 import MultiObjectIdentification from './MultiObjectIdentification';
 import FoodWasteRecognition from './FoodWasteRecognition';
 import MultiObjectRecyclables from './MultiObjectRecyclables';
+import PackagingRecognition from './PackagingRecognition';
 import UsageDetails from './components/UsageDetails';
-import AnalysisMetrics from './components/AnalysisMetrics';
 import RequestDuration from './components/RequestDuration';
 import { analyzeSingleImage } from './api/client';
 import './App.css';
 
 function App() {
-  const [currentScreen, setCurrentScreen] = useState('multi'); // 'single', 'multi', 'foodwaste', 'recyclables'
+  const [currentScreen, setCurrentScreen] = useState('packaging'); // 'single', 'multi', 'foodwaste', 'recyclables'
   const [image, setImage] = useState(null);
   const [imageUrl, setImageUrl] = useState(null);
   const [annotatedImageUrl, setAnnotatedImageUrl] = useState(null);
@@ -20,7 +20,6 @@ function App() {
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [usageSummary, setUsageSummary] = useState(null);
   const [contaminationSummary, setContaminationSummary] = useState(null);
-  const [analysisMetrics, setAnalysisMetrics] = useState(null);
   const [apiProvider, setApiProvider] = useState('openai'); // 'openai' or 'gemini'
   const [promptVersion, setPromptVersion] = useState('v1'); // 'v1', 'v2', 'v3'
   const fileInputRef = useRef(null);
@@ -35,7 +34,6 @@ function App() {
       setResults(null);
       setUsageSummary(null);
       setContaminationSummary(null);
-      setAnalysisMetrics(null);
     }
   };
 
@@ -127,7 +125,6 @@ function App() {
     setElapsedSeconds(0);
     setUsageSummary(null);
     setContaminationSummary(null);
-    setAnalysisMetrics(null);
 
     const secondsInterval = setInterval(() => {
       setElapsedSeconds((prev) => prev + 1);
@@ -172,11 +169,6 @@ function App() {
         organics_contamination_present: apiResults.organics_contamination_present || false,
         organics_contamination_items: apiResults.organics_contamination_items || []
       });
-      setAnalysisMetrics({
-        ai_co2_kg: apiResults.ai_co2_kg,
-        estimated_weight_kg: apiResults.estimated_weight_kg,
-        purity: apiResults.purity
-      });
       setUsageSummary(usage);
     } catch (error) {
       console.error('Classification error:', error);
@@ -201,7 +193,6 @@ function App() {
     setResults(null);
     setUsageSummary(null);
     setContaminationSummary(null);
-    setAnalysisMetrics(null);
     if (fileInputRef.current) fileInputRef.current.value = '';
     if (cameraInputRef.current) cameraInputRef.current.value = '';
   };
@@ -210,7 +201,8 @@ function App() {
     { key: 'single', label: 'Single Image' },
     { key: 'multi', label: 'Multi Object' },
     { key: 'foodwaste', label: 'Food Waste' },
-    { key: 'recyclables', label: 'Bag Recyclables' }
+    { key: 'recyclables', label: 'Bag Recyclables' },
+    { key: 'packaging', label: "L'Oréal Packaging" }
   ];
 
   const renderSingleImageScreen = () => (
@@ -335,8 +327,6 @@ function App() {
         {results && !results.error && (
           <div className="results">
             <h2>Classification Results</h2>
-
-            <AnalysisMetrics {...analysisMetrics} />
 
             {contaminationSummary && (
               <>
@@ -555,6 +545,7 @@ function App() {
     if (currentScreen === 'multi') return <MultiObjectIdentification />;
     if (currentScreen === 'foodwaste') return <FoodWasteRecognition />;
     if (currentScreen === 'recyclables') return <MultiObjectRecyclables />;
+    if (currentScreen === 'packaging') return <PackagingRecognition />;
     return renderSingleImageScreen();
   };
 

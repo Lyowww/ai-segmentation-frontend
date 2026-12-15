@@ -1,6 +1,5 @@
 import { useState, useRef } from 'react';
 import UsageDetails from './components/UsageDetails';
-import AnalysisMetrics from './components/AnalysisMetrics';
 import RequestDuration from './components/RequestDuration';
 import { analyzeFoodWaste } from './api/client';
 import './App.css';
@@ -200,36 +199,43 @@ function FoodWasteRecognition() {
         <div className="results">
           <h2>Analysis Results</h2>
 
-          <AnalysisMetrics
-            ai_co2_kg={results.ai_co2_kg}
-            estimated_weight_kg={results.estimated_weight_kg}
-            purity={results.purity}
-          />
-
-          {/* Food Waste Detection Section */}
-          <div className={`notice ${results.has_organic_food_waste ? 'notice--success' : 'notice--danger'}`}>
+          {/* Caddy Detection */}
+          <div className={`notice ${results.caddy_detected ? 'notice--success' : 'notice--danger'}`}>
             <h3
               className={`notice__title ${
-                results.has_organic_food_waste ? 'notice__title--success' : 'notice__title--danger'
+                results.caddy_detected ? 'notice__title--success' : 'notice__title--danger'
               }`}
             >
-              {results.has_organic_food_waste ? '✅ Organic Food Waste Detected' : '❌ No Organic Food Waste Detected'}
+              {results.caddy_detected ? '✅ Caddy Detected' : '❌ No Caddy Detected'}
             </h3>
-            <div className="result-confidence">
-              <span className="confidence-label">Detection Confidence:</span>
-              <div className="confidence-bar">
-                <div 
-                  className="confidence-fill" 
-                  style={{ 
-                    width: `${Math.min(results.food_waste_confidence * 100, 100)}%`,
-                    background: getConfidenceColor(results.food_waste_confidence)
-                  }}
-                >
-                  <span className="confidence-text">{(results.food_waste_confidence * 100).toFixed(1)}%</span>
+          </div>
+
+          {/* Food Waste Detection Section */}
+          {results.caddy_detected && (
+            <div className={`notice ${results.has_organic_food_waste ? 'notice--success' : 'notice--danger'}`}>
+              <h3
+                className={`notice__title ${
+                  results.has_organic_food_waste ? 'notice__title--success' : 'notice__title--danger'
+                }`}
+              >
+                {results.has_organic_food_waste ? '✅ Organic Food Waste Detected' : '❌ No Organic Food Waste Detected'}
+              </h3>
+              <div className="result-confidence">
+                <span className="confidence-label">Detection Confidence:</span>
+                <div className="confidence-bar">
+                  <div
+                    className="confidence-fill"
+                    style={{
+                      width: `${Math.min(results.food_waste_confidence * 100, 100)}%`,
+                      background: getConfidenceColor(results.food_waste_confidence)
+                    }}
+                  >
+                    <span className="confidence-text">{(results.food_waste_confidence * 100).toFixed(1)}%</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          )}
 
           {/* Recyclables Section */}
           {/* Organics contamination / packaging section */}

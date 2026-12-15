@@ -215,7 +215,7 @@ Return ONLY valid JSON object with a "products" array. If no products are detect
 
     const API_KEY = process.env.REACT_APP_OPENAI_API_KEY;
     if (!API_KEY) {
-      throw new Error('OpenAI API key not configured. Set REACT_APP_OPENAI_API_KEY in your environment.');
+      throw new Error('OpenAI API key not configured');
     }
 
     const client = new OpenAI({
@@ -268,7 +268,7 @@ Return ONLY valid JSON object with a "products" array. If no products are detect
     const mimeType = videoFile.type || 'video/mp4';
 
     const API_KEY = process.env.REACT_APP_GEMINI_API_KEY;
-    if (!API_KEY) {
+    if (!API_KEY || API_KEY === 'YOUR_GEMINI_API_KEY_HERE') {
       throw new Error('Gemini API key not configured. Please set REACT_APP_GEMINI_API_KEY environment variable.');
     }
 

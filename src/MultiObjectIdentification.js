@@ -1,6 +1,5 @@
 import { useState, useRef } from 'react';
 import UsageDetails from './components/UsageDetails';
-import AnalysisMetrics from './components/AnalysisMetrics';
 import RequestDuration from './components/RequestDuration';
 import { analyzeMultiObject } from './api/client';
 import './App.css';
@@ -20,7 +19,6 @@ function MultiObjectIdentification() {
   const [promptVersion, setPromptVersion] = useState('v1'); // 'v1', 'v2', 'v3'
   const [activeTab, setActiveTab] = useState('merged'); // 'merged', 'image1', 'image2'
   const [capsuleGroupResult, setCapsuleGroupResult] = useState(null);
-  const [analysisMetrics, setAnalysisMetrics] = useState(null);
   const [usageSummary, setUsageSummary] = useState(null);
   const fileInput1Ref = useRef(null);
   const fileInput2Ref = useRef(null);
@@ -456,7 +454,6 @@ function MultiObjectIdentification() {
     setImage1Results(null);
     setImage2Results(null);
     setCapsuleGroupResult(null);
-    setAnalysisMetrics(null);
     setElapsedSeconds(0);
     setRequestDurationMs(null);
     setUsageSummary(null);
@@ -476,12 +473,6 @@ function MultiObjectIdentification() {
 
       setRequestDurationMs(Math.round(performance.now() - startTime));
       setUsageSummary(usage);
-
-      setAnalysisMetrics({
-        ai_co2_kg: data.ai_co2_kg,
-        estimated_weight_kg: data.estimated_weight_kg,
-        purity: data.purity
-      });
 
       if (isGroupPrompt) {
         setCapsuleGroupResult(data.capsuleGroup);
@@ -511,7 +502,6 @@ function MultiObjectIdentification() {
     setImage1(null);
     setImage2(null);
     setCapsuleGroupResult(null);
-    setAnalysisMetrics(null);
     if (image1Url) {
       URL.revokeObjectURL(image1Url);
     }
@@ -738,7 +728,6 @@ function MultiObjectIdentification() {
 
         {isGroupPrompt && capsuleGroupResult && !capsuleGroupResult.error && (
           <div className="results">
-            <AnalysisMetrics {...analysisMetrics} />
             <div className="result-item">
               <div className="result-header">
                 <h3>Group Estimate</h3>
@@ -829,7 +818,6 @@ function MultiObjectIdentification() {
 
         {!isGroupPrompt && results && !results.error && (
           <div className="results">
-            <AnalysisMetrics {...analysisMetrics} />
             {/* Tab Navigation */}
             <div className="results-tabs">
               <button

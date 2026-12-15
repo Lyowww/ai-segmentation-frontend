@@ -1,6 +1,5 @@
 import { useState, useRef } from 'react';
 import UsageDetails from './components/UsageDetails';
-import AnalysisMetrics from './components/AnalysisMetrics';
 import RequestDuration from './components/RequestDuration';
 import { analyzeRecyclables } from './api/client';
 import './App.css';
@@ -179,14 +178,19 @@ function MultiObjectRecyclables() {
         <div className="results">
           <h2>Recyclables Results</h2>
 
-          <AnalysisMetrics
-            ai_co2_kg={summary.ai_co2_kg}
-            estimated_weight_kg={summary.estimated_weight_kg}
-            purity={summary.purity}
-          />
-
           {summary && (
             <>
+              <div className={`notice ${summary.bag_detected ? 'notice--success' : 'notice--danger'}`} style={{ padding: '16px' }}>
+                <h3
+                    className={`notice__title ${
+                        summary.bag_detected ? 'notice__title--success' : 'notice__title--danger'
+                    }`}
+                    style={{ margin: 0 }}
+                >
+                  {summary.bag_detected ? '✅ Bag Detected' : '❌ No Bag Detected'}
+                </h3>
+              </div>
+
               <div className="result-item">
                 <div className="result-header">
                   <h3>Bag Summary</h3>

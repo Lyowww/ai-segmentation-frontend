@@ -7,7 +7,8 @@ const PRESETS = Object.freeze({
   singleImage: { maxDimension: 768, quality: 0.18, mimeType: 'image/jpeg' },
   multiObject: { maxDimension: 512, quality: 0.7, mimeType: 'image/webp' },
   foodWaste: { maxDimension: 768, quality: 0.18, mimeType: 'image/jpeg' },
-  recyclables: { maxDimension: 1024, quality: 0.4, mimeType: 'image/jpeg' }
+  recyclables: { maxDimension: 1024, quality: 0.4, mimeType: 'image/jpeg' },
+  packaging: { maxDimension: 1024, quality: 0.6, mimeType: 'image/jpeg' }
 });
 
 const loadImage = (file) => new Promise((resolve, reject) => {
@@ -46,13 +47,7 @@ const canvasToBlob = (canvas, mimeType, quality) => new Promise((resolve, reject
   );
 });
 
-const blobToDataUrl = (blob) => new Promise((resolve, reject) => {
-  const reader = new FileReader();
-  reader.onload = () => resolve(reader.result);
-  reader.onerror = reject;
-  reader.readAsDataURL(blob);
-});
-
+/** Shrinks an image in the browser and returns a Blob (stays under Vercel's 4.5 MiB body cap). */
 export const compressImageFile = async (file, presetName) => {
   const preset = PRESETS[presetName];
   if (!file || !preset) {
@@ -69,6 +64,5 @@ export const compressImageFile = async (file, presetName) => {
   canvas.height = height;
   canvas.getContext('2d').drawImage(img, 0, 0, width, height);
 
-  const blob = await canvasToBlob(canvas, preset.mimeType, preset.quality);
-  return blobToDataUrl(blob);
+  return canvasToBlob(canvas, preset.mimeType, preset.quality);
 };

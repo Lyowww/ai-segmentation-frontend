@@ -1,7 +1,9 @@
 const PRICING_PER_MILLION = {
   'gpt-4o': { input: 5, output: 15, currency: 'USD' },
   'gpt-4.1': { input: 5, output: 15, currency: 'USD' },
-  'gemini-3-pro-preview': { input: 3.5, output: 10.5, currency: 'USD' }
+  // Retired by Google; kept so historical usage records still price correctly.
+  'gemini-3-pro-preview': { input: 3.5, output: 10.5, currency: 'USD' },
+  'gemini-3-flash-preview': { input: 0.5, output: 3, currency: 'USD' }
 };
 
 const getPricingForModel = (model) => {
